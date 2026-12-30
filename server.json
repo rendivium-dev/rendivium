@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.rendivium-dev/rendivium",
+  "title": "Rendivium",
+  "description": "Rendering for AI agents: your agent writes a video as a web page, Rendivium renders it to MP4",
+  "version": "0.2.0",
+  "websiteUrl": "https://github.com/rendivium-dev/rendivium",
+  "repository": { "url": "https://github.com/rendivium-dev/rendivium", "source": "github" },
+  "remotes": [{ "type": "streamable-http", "url": "https://rendivium-agent.pages.dev/mcp" }]
+}

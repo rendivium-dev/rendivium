@@ -1,0 +1,25 @@
+# Asks the agent server for its tools every hour, from outside. A failed run makes GitHub send an email.
+# It renders nothing, so it costs nothing.
+name: Watch the agent server
+
+on:
+  schedule:
+    - cron: "37 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  watch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: The MCP server lists its tools
+        run: |
+          for i in 1 2 3 4; do
+            curl -sf -m 20 -X POST https://rendivium-agent.pages.dev/mcp -H "content-type: application/json" \
+              -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | grep -qF '"render_video"' && exit 0
+            sleep 45
+          done
+          echo "::error::rendivium-agent.pages.dev/mcp does not list its tools"
+          exit 1
