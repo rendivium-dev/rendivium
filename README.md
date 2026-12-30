@@ -1,10 +1,23 @@
 <p align="center">
+  <a href="#connect-your-agent"><img src=".github/banner.jpg" alt="Rendivium. Your AI agent writes the video. We render it." width="100%"></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/rendivium-dev/rendivium/actions/workflows/test.yml"><img src="https://github.com/rendivium-dev/rendivium/actions/workflows/test.yml/badge.svg?branch=main" alt="Tests"></a>
   <a href="https://github.com/rendivium-dev/rendivium/actions/workflows/watch.yml"><img src="https://github.com/rendivium-dev/rendivium/actions/workflows/watch.yml/badge.svg" alt="Watch the agent server"></a>
   <a href="#connect-your-agent"><img src="https://img.shields.io/badge/MCP-6%20tools-16201a?logo=modelcontextprotocol&logoColor=white" alt="MCP server with 6 tools"></a>
   <a href="https://robinhoodchain.blockscout.com"><img src="https://img.shields.io/badge/chain-Robinhood%20Chain%204663-16201a" alt="Robinhood Chain, 4663"></a>
   <a href="https://github.com/heygen-com/hyperframes"><img src="https://img.shields.io/badge/engine-HyperFrames%200.10.55-16201a" alt="Engine: HyperFrames 0.10.55"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-16201a" alt="MIT license"></a>
+</p>
+
+<p align="center">
+  <a href="#connect-your-agent"><b>Connect your agent</b></a> ·
+  <a href="#what-is-open">What is open</a> ·
+  <a href="#writing-a-video">Writing a video</a> ·
+  <a href="#our-own-test-runs">Test runs</a> ·
+  <a href="https://rendivium-agent.pages.dev/usage">Usage</a> ·
+  <a href="#status">Status</a>
 </p>
 
 # Rendivium
@@ -120,6 +133,7 @@ The film on the website was rendered on a laptop, not on the server.
 | [`agent-server/`](agent-server) | The MCP server for AI agents, on Cloudflare Workers with Durable Objects. Takes the project, checks it, orders the render, counts the usage |
 | [`render-server/`](render-server) | The render server: a Worker that starts a container from a saved snapshot, renders the project and keeps the file |
 | [`site/`](site) | The website (Vite) |
+| [`server.json`](server.json), [`glama.json`](glama.json) | The description of the MCP server for registries. Not listed anywhere yet |
 | [`.github/workflows/`](.github/workflows) | [`test.yml`](.github/workflows/test.yml) tests every change. [`watch.yml`](.github/workflows/watch.yml) checks every hour that the agent server answers |
 
 ## Run it
