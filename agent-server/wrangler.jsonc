@@ -1,0 +1,15 @@
+{
+  // The door for AI agents: they send a video project over MCP, the render server renders it, they get a link back.
+  // Live since 30 Dec 2026, no public address of its own: the Pages project in site/ stands in front (rendivium-agent.pages.dev).
+  // Secrets: RENDER_TOKEN (the render server's key) and INVITE_CODES (comma separated, 8+ characters each).
+  "name": "rendivium-agent",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "services": [{ "binding": "RENDER", "service": "render-server" }],
+  "durable_objects": { "bindings": [{ "name": "VIDEO", "class_name": "Video" }, { "name": "DESK", "class_name": "Desk" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Video", "Desk"] }],
+  "vars": { "MAX_RUNNING": "3", "MAX_RENDERS_A_DAY": "20", "MAX_NEW_A_DAY": "200", "MAX_FREE_A_DAY": "10", "MAX_FREE_NEW_A_DAY": "50" }
+}

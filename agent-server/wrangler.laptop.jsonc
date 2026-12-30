@@ -1,0 +1,11 @@
+{
+  // For tests on the laptop only: no RENDER binding, so the server asks RENDER_URL from .dev.vars (test/laptop-render.mjs). Never deploy this file.
+  "name": "rendivium-agent",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "durable_objects": { "bindings": [{ "name": "VIDEO", "class_name": "Video" }, { "name": "DESK", "class_name": "Desk" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Video", "Desk"] }],
+  "vars": { "MAX_RUNNING": "3", "MAX_RENDERS_A_DAY": "20", "MAX_NEW_A_DAY": "200", "MAX_FREE_A_DAY": "10", "MAX_FREE_NEW_A_DAY": "50" }
+}
