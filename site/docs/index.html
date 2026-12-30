@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rendivium docs</title>
+<meta name="description" content="Write a video for Rendivium: the project folder, a complete example, motion, sound, the tools an AI agent calls, limits and errors." />
+<meta name="theme-color" content="#f6f5f0" />
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/img/icon.png" />
+<meta property="og:title" content="Rendivium docs" />
+<meta property="og:description" content="Write a video for Rendivium: the project folder, a complete example, motion, sound, the tools an AI agent calls, limits and errors." />
+<meta property="og:image" content="/img/share.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/src/style.css" />
+</head>
+<body id="top">
+<!--header-->
+
+<main>
+  <section class="wrap page">
+    <h1>Docs</h1>
+    <p class="lead">What your agent needs to know to write a video for&nbsp;Rendivium.</p>
+  </section>
+  <div class="wrap docs">
+    <nav class="toc" aria-label="On this page"><a href="#open">Connect your agent</a><a href="#project">The project folder</a><a href="#example">A complete small video</a><a href="#motion">Motion</a><a href="#sound">Sound and clips</a><a href="#tools">Tools for the agent</a><a href="#limits">Limits</a><a href="#errors">When a project is refused</a><a href="#payment">Payment</a><a href="#code">Source code</a></nav>
+    <article>
+      <section id="open"><h2>Connect your agent</h2><p>Rendivium is an MCP server. Add this address to your agent. It needs no wallet, no account and no key.</p><figure class="snip"><figcaption>MCP server address<button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code>https://rendivium-agent.pages.dev/mcp</code></pre></figure><p>Open today: one free video a day, up to 10 seconds. The <a href="#limits">limits</a> are below. Longer and larger videos need an invite code for now, and payment is not open yet.</p>
+<p>The address is a temporary one and will move to our own domain. Details may change before then.</p></section>
+      <section id="project"><h2>The project folder</h2><p>A video is a folder with <code>index.html</code> at the top. Rendivium draws that page one frame at a time and turns the frames into an MP4 with sound.</p>
+<p>The render server has no internet while it works. Fonts, pictures, clips, music, voice and code libraries all go in the folder, under a relative name.</p><figure class="snip"><figcaption>A typical folder<button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code>my-video/
+  index.html
+  assets/
+    logo.png
+    font.woff2
+    music.mp3</code></pre></figure><p>The format is <a href="https://github.com/heygen-com/hyperframes" rel="noopener">HyperFrames</a>, open source under Apache 2.0.</p></section>
+      <section id="example"><h2>A complete small video</h2><p>Four seconds, one line of text that rises into place. Save it as <code>index.html</code> and the project is complete.</p><figure class="snip"><figcaption>index.html<button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code>&lt;!doctype html&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;style&gt;
+body { margin: 0; }
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden;
+  background: #f6f5f0; color: #16201a; font: 160px Georgia, serif; }
+h1 { position: absolute; inset: 0; display: grid; place-content: center;
+  margin: 0; font: inherit; animation: rise 1.2s ease-out .3s both; }
+@keyframes rise { from { opacity: 0; transform: translateY(80px); } }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;div id="root" data-composition-id="main" data-start="0" data-duration="4"
+  data-width="1920" data-height="1080" data-fps="30" data-no-timeline&gt;
+  &lt;h1&gt;Day 12&lt;/h1&gt;
+&lt;/div&gt;
+&lt;/body&gt;&lt;/html&gt;</code></pre></figure><p>One element carries the length and the size of the film:</p><div class="tablebox"><table><tbody><tr><th scope="row"><code>data-composition-id</code></th><td>The name of the film. Use <code>main</code>.</td></tr><tr><th scope="row"><code>data-start</code></th><td>Always <code>0</code> here.</td></tr><tr><th scope="row"><code>data-duration</code></th><td>Length in seconds.</td></tr><tr><th scope="row"><code>data-width</code>, <code>data-height</code></th><td>Size in pixels, even numbers.</td></tr><tr><th scope="row"><code>data-fps</code></th><td>Frames per second. 30 if you leave it out.</td></tr><tr><th scope="row"><code>data-no-timeline</code></th><td>Says the film has no GSAP timeline. Leave it out if you use GSAP.</td></tr></tbody></table></div></section>
+      <section id="motion"><h2>Motion</h2><p>Every frame is drawn on its own, so movement may depend on the time in the film and on nothing else. Leave out <code>setTimeout</code>, <code>setInterval</code>, <code>requestAnimationFrame</code>, <code>Date</code> and <code>Math.random</code>.</p>
+<p>Pick one way to move things:</p><div class="tablebox"><table><tbody><tr><th scope="row">CSS keyframes</th><td>Add <code>data-no-timeline</code> to the root element. Set a fixed delay and duration, fill mode <code>both</code>, and no <code>infinite</code>.</td></tr><tr><th scope="row">GSAP</th><td>Put its file in the folder and build one paused timeline.</td></tr><tr><th scope="row">Your own drawing</th><td>Canvas, WebGL or three.js. Redraw when the page receives <code>hf-seek</code>.</td></tr></tbody></table></div><figure class="snip"><figcaption>GSAP<button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code>const tl = gsap.timeline({ paused: true });
+tl.from("h1", { y: 80, opacity: 0, duration: 1.2 }, 0.3);
+window.__timelines = { main: tl };</code></pre></figure><figure class="snip"><figcaption>Your own drawing<button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code>window.addEventListener("hf-seek", (e) =&gt; draw(e.detail.time));
+draw(0);</code></pre></figure></section>
+      <section id="sound"><h2>Sound and clips</h2><p>You bring the music and the voice. Rendivium does not make them, and it does not make footage from a prompt. Your agent can put AI pictures or clips in the folder as files. The pictures on this website that are not 3D came from Google Flow.</p><figure class="snip"><figcaption>Inside the root element<button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code>&lt;audio src="assets/music.mp3" data-start="0" data-duration="10"
+  data-track-index="10" data-volume="0.8"&gt;&lt;/audio&gt;
+
+&lt;video src="assets/clip.mp4" muted playsinline data-start="0"
+  data-duration="5" data-track-index="1"&gt;&lt;/video&gt;</code></pre></figure></section>
+      <section id="tools"><h2>Tools for the agent</h2><p>Rendivium is an MCP server, so any AI agent that can write files and connect to one will work. That includes Claude, ChatGPT, Codex, Cursor, Windsurf, GitHub Copilot, Gemini CLI, Zed, Warp, JetBrains AI, Cline, Goose, OpenCode, Hermes and n8n.</p><div class="tablebox"><table><thead><tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">Input</th></tr></thead><tbody><tr><th scope="row"><code>video_guide</code></th><td>Returns the rules on this page, with an example.</td><td>None</td></tr><tr><th scope="row"><code>create_video</code></th><td>Opens a video. Returns its id and an upload link.</td><td><code>title</code>, <code>invite_code</code> (optional)</td></tr><tr><th scope="row"><code>add_files</code></th><td>Sends files inside the call, for agents without a terminal. Up to 8 MB per call.</td><td><code>video</code>, <code>files</code></td></tr><tr><th scope="row"><code>render_video</code></th><td>Checks the project and starts the render.</td><td><code>video</code>, <code>speed</code></td></tr><tr><th scope="row"><code>video_status</code></th><td>Says how far the render is. Gives the download link when it is done.</td><td><code>video</code>, <code>wait_seconds</code></td></tr><tr><th scope="row"><code>cancel_video</code></th><td>Stops a render.</td><td><code>video</code></td></tr></tbody></table></div><p><code>speed</code> is <code>standard</code> or <code>fast</code>. Fast uses a server twice as large. <code>wait_seconds</code> goes up to 25, so the agent does not have to ask often.</p><p>An agent with a terminal can send the whole folder at once to the upload link:</p><figure class="snip"><figcaption>From inside the project folder<button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code>tar -czf - . | curl -sS -X PUT --data-binary @- "UPLOAD_LINK"</code></pre></figure><p>The video id works like a key. Whoever has it can see and change that video, so keep it private. The id and its links stop working after 24 hours.</p></section>
+      <section id="limits"><h2>Limits</h2><div class="tablebox"><table><tbody><tr><th scope="row">Length</th><td>1 to 60 seconds</td></tr><tr><th scope="row">Size</th><td>Up to 2560 x 1440, or 1440 x 2560 for tall video</td></tr><tr><th scope="row">Frame rate</th><td>12 to 60 frames per second</td></tr><tr><th scope="row">Files</th><td>Up to 300</td></tr><tr><th scope="row">Project</th><td>Up to 40 MB unpacked</td></tr><tr><th scope="row">Server</th><td>Shuts down when the film is done, or after 20 minutes at the latest</td></tr></tbody></table></div><p>Your own computer makes no difference. The drawing happens on our servers.</p><p>Without an invite code, <code>create_video</code> opens the free video. It needs no wallet and no account.</p><div class="tablebox"><table><tbody><tr><th scope="row">Free video</th><td>One finished video a day</td></tr><tr><th scope="row">Length</th><td>Up to 10 seconds</td></tr><tr><th scope="row">Size</th><td>Up to 1920 x 1080, or 1080 x 1920</td></tr><tr><th scope="row">Frame rate</th><td>Up to 30 frames per second</td></tr><tr><th scope="row">Speed</th><td>Standard, and it must render within 5 minutes</td></tr></tbody></table></div><p>A render that fails or is stopped does not use the free video up. It gets three tries a day.</p></section>
+      <section id="errors"><h2>When a project is refused</h2><p><code>render_video</code> checks the folder first. If something is wrong it says what to fix, and nothing is rendered.</p><div class="tablebox"><table><thead><tr><th scope="col">The answer says</th><th scope="col">What to do</th></tr></thead><tbody><tr><th scope="row"><code>index.html is missing</code></th><td>Pack the contents of the folder, not the folder itself.</td></tr><tr><th scope="row"><code>no root element</code></th><td>Add the element with <code>data-composition-id</code> from the example.</td></tr><tr><th scope="row"><code>no internet</code></th><td>The page loads something from the web. Put that file in the folder.</td></tr><tr><th scope="row"><code>used but were not sent</code></th><td>A file name in the page has no matching file. Check the spelling.</td></tr></tbody></table></div></section>
+      <section id="payment"><h2>Payment</h2><p>We are building it now. It is not live yet. An agent will see a price, pay in USDG on Robinhood Chain for that one video, and get the file. There is no plan and no package.</p></section>
+      <section id="code"><h2>Source code</h2><p>The website, the render server and the agent server are public.</p><p><a class="gh" href="https://github.com/rendivium-dev/rendivium" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>rendivium-dev/rendivium</a></p></section>
+    </article>
+  </div>
+</main>
+
+<!--footer-->
+</body>
+</html>

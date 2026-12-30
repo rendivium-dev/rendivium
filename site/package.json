@@ -1,0 +1,18 @@
+{
+  "name": "render-site",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 4323 --strictPort",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.32",
+    "three": "^0.188.0",
+    "vite": "^8.4.6"
+  }
+}
